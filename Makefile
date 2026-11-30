@@ -1,7 +1,7 @@
 up:
-	kind create cluster --config clusters/site-a.yaml
+	./scripts/up.sh
 
 down:
-	kind delete cluster --name site-a
+	./scripts/down.sh
 
 rebuild: down up
