@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -e
 cd "$(dirname "$0")/.."
+sudo sysctl -q fs.inotify.max_user_watches=524288 fs.inotify.max_user_instances=512
 ./scripts/network.sh
 KIND_EXPERIMENTAL_DOCKER_NETWORK=site-a-net kind create cluster --config clusters/site-a.yaml
 KIND_EXPERIMENTAL_DOCKER_NETWORK=site-b-net kind create cluster --config clusters/site-b.yaml
